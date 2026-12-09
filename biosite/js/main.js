@@ -1,5 +1,5 @@
 /* ==========================================================
-   BIOSITE STUDIO TUTS — Funcionalidades
+   BIOSITE STUDIO TUTS (v2) — Funcionalidades
    Lê as configurações de config.js e aplica na página.
    ========================================================== */
 
@@ -13,11 +13,12 @@
     (cfg.whatsappMessage ? "?text=" + encodeURIComponent(cfg.whatsappMessage) : "");
 
   var links = {
-    instagram: cfg.instagram,
-    youtube: cfg.youtube,
     whatsapp: whatsappUrl,
-    portfolio: cfg.portfolio,
+    email: cfg.email ? "mailto:" + cfg.email : "",
   };
+  ["instagram", "site", "servicos", "produtos", "jogos", "privacidade"].forEach(function (key) {
+    links[key] = cfg[key];
+  });
 
   document.querySelectorAll("[data-link]").forEach(function (el) {
     var url = links[el.getAttribute("data-link")];
@@ -25,8 +26,14 @@
   });
 
   /* ---------- Logotipo ---------- */
-  var logo = document.querySelector('[data-config="logo"]');
-  if (logo && cfg.logo && logo.getAttribute("src") !== cfg.logo) logo.src = cfg.logo;
+  document.querySelectorAll("[data-config]").forEach(function (img) {
+    var src = cfg[img.getAttribute("data-config")];
+    if (src && img.getAttribute("src") !== src) img.src = src;
+  });
+
+  /* ---------- Ano no rodapé ---------- */
+  var ano = document.getElementById("ano");
+  if (ano) ano.textContent = new Date().getFullYear();
 
   /* ---------- Vídeo ---------- */
   var video = document.getElementById("banner-video");
