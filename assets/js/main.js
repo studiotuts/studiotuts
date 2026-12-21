@@ -55,8 +55,8 @@
   }
 
   // Políticas de privacidade em janelas.
-  // Cada política tem um endereço próprio: privacidade.html#tuts-vex, #corre-certo,
-  // #recibo-do-brasil e #10estressa (abre a janela direto, útil para a Google Play).
+  // Cada política tem um endereço próprio: privacidade.html#tuts-vex, #corre-certo
+  // e #10estressa (abre a janela direto, útil para a Google Play).
   var janelas = document.querySelectorAll('dialog.modal');
   if (janelas.length) {
     var suportaDialog = typeof janelas[0].showModal === 'function';
